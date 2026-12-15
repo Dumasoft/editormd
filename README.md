@@ -1,7 +1,7 @@
 # Editormd
 
 Editor de Markdown para proyectos Django, con barra de herramientas, colores de texto y resaltado, y previsualización
-en el navegador. No necesita ninguna API: el Markdown se convierte en HTML en el propio navegador.
+en el navegador.
 
 ![Editormd](docs/images/editormd.png)
 
@@ -22,6 +22,9 @@ El widget carga `editormd/css/editormd.css` y `editormd/js/editormd.js` con su `
 nada; en tus plantillas, pinta `{{ form.media }}`. Puede haber varios editores en la misma página.
 
 Los iconos de la barra son de [Font Awesome](https://fontawesome.com/), que debe cargar tu proyecto.
+
+Los colores salen de las variables CSS `--principal-color`, `--secondary-color`, `--border` y `--background-input` si tu
+proyecto las define; si no, se usan los de BookRiders.
 
 ## Editores creados desde JavaScript
 

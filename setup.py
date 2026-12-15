@@ -33,7 +33,7 @@ setup(
     url='https://dumasoft.io',
     packages=find_packages(exclude=["tests*"]),
     include_package_data=True,
-    license="BSD",
+    license="BSD-2-Clause",
     zip_safe=False,
     install_requires=[
         'Django'
