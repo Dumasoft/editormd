@@ -51,3 +51,17 @@ La barra se amplía con botones que indican qué texto ponen:
 La paleta está en `EditorMD.colors` (lista de `{hex, label}`) y se puede cambiar antes de abrirla.
 
 Para convertir Markdown en HTML seguro desde tu propio código: `EditorMD.to_html(texto)`.
+
+## Tests
+
+Los del widget y el campo, con Django instalado:
+
+```bash
+python -m django test --settings=tests.settings
+```
+
+Los del conversor de JavaScript, con Node 20 o superior:
+
+```bash
+node --test
+```
