@@ -6,3 +6,4 @@ global-exclude *.pyo
 
 recursive-include editormd/templates *
 recursive-include editormd/static *
+recursive-include editormd/locale *

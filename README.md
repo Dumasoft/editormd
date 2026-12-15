@@ -24,6 +24,8 @@ nada; en tus plantillas, pinta `{{ form.media }}`. Puede haber varios editores e
 Los iconos de la barra son de [Font Awesome](https://fontawesome.com/) 6 o superior, que debe cargar tu proyecto; basta
 con la versión gratuita.
 
+Los textos del editor están en inglés y traducidos al castellano: se muestran en el idioma activo de Django.
+
 Los colores salen de las variables CSS `--principal-color`, `--secondary-color`, `--border` y `--background-input` si tu
 proyecto las define; si no, se usan los de BookRiders.
 
