@@ -259,6 +259,8 @@
             }
         })
 
+        textarea.addEventListener('invalid', () => root.classList.remove('editormd--previewing'))
+
         root.querySelectorAll('[data-md-mode]').forEach((button) => {
             button.addEventListener('click', (event) => {
                 event.preventDefault()
