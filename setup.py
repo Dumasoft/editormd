@@ -3,7 +3,7 @@ import sys
 
 from setuptools import find_packages, setup
 
-__version__ = '1.1.0'
+__version__ = '2.0.0'
 
 f = open("README.md")
 readme = f.read()
@@ -36,6 +36,6 @@ setup(
     license="BSD",
     zip_safe=False,
     install_requires=[
-        'djangorestframework'
+        'Django'
     ],
 )

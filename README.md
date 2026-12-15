@@ -1,6 +1,47 @@
 # Editormd
 
-A markdown editor to integrate into your Django project
+Editor de Markdown para proyectos Django, con barra de herramientas, colores de texto y resaltado, y previsualización
+en el navegador. No necesita ninguna API: el Markdown se convierte en HTML en el propio navegador.
 
 ![Editormd](docs/images/editormd.png)
 
+## Uso
+
+Añade `editormd` a `INSTALLED_APPS` y usa el campo en tus modelos:
+
+```python
+from editormd.fields import MDField
+
+class Article(models.Model):
+    text = MDField()
+```
+
+O el widget en un formulario: `forms.CharField(widget=MDWidget())`.
+
+El widget carga `editormd/css/editormd.css` y `editormd/js/editormd.js` con su `Media`: en el admin no hay que hacer
+nada; en tus plantillas, pinta `{{ form.media }}`. Puede haber varios editores en la misma página.
+
+Los iconos de la barra son de [Font Awesome](https://fontawesome.com/), que debe cargar tu proyecto.
+
+## Editores creados desde JavaScript
+
+Los editores de la página se preparan solos. Si creas uno después (por ejemplo, dentro de un modal), copia el HTML de
+`templates/editormd.html` y llama a:
+
+```js
+EditorMD.init(elemento)
+```
+
+La barra se amplía con botones que indican qué texto ponen:
+
+- `data-md-before` y `data-md-after`: rodean la selección. Si falta `data-md-after`, se repite `data-md-before`.
+- `data-md-line`: se pone al principio de cada línea seleccionada.
+- `data-md-color="color"` o `data-md-color="background-color"`: abre la paleta de colores.
+
+```html
+<a href="#" title="Autor" data-md-before='<span style="color: #B079AB">**' data-md-after="**</span>">Autor</a>
+```
+
+La paleta está en `EditorMD.colors` (lista de `{hex, label}`) y se puede cambiar antes de abrirla.
+
+Para convertir Markdown en HTML seguro desde tu propio código: `EditorMD.to_html(texto)`.
