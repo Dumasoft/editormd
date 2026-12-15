@@ -226,7 +226,7 @@
 
     function prepare(root) {
         const textarea = root.querySelector('textarea')
-        const preview = root.querySelector('[data-md-pane="preview"]')
+        const preview = root.querySelector('.editormd--preview')
 
         if (!textarea || root.dataset.mdReady || root.closest('.empty-form')) return
         root.dataset.mdReady = 'true'
@@ -249,13 +249,12 @@
             }
         })
 
-        root.querySelectorAll('[data-md-tab]').forEach((tab) => {
-            tab.addEventListener('click', () => {
-                root.querySelectorAll('[data-md-tab], [data-md-pane]').forEach((element) => {
-                    const name = element.dataset.mdTab ?? element.dataset.mdPane
-                    element.classList.toggle('active', name === tab.dataset.mdTab)
-                })
-                if (preview && tab.dataset.mdTab === 'preview') preview.innerHTML = to_html(textarea.value)
+        root.querySelectorAll('[data-md-mode]').forEach((button) => {
+            button.addEventListener('click', (event) => {
+                event.preventDefault()
+                const previewing = button.dataset.mdMode === 'preview'
+                if (previewing) preview.innerHTML = to_html(textarea.value)
+                root.classList.toggle('editormd--previewing', previewing)
             })
         })
 

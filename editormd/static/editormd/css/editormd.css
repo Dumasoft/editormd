@@ -3,55 +3,17 @@
     --editormd-text: var(--secondary-color, #1A2D3C);
     --editormd-border: var(--border, #CCCCCC);
     --editormd-background: var(--background-input, #F4F4F4);
-}
 
-/* ---- Pestañas ---- */
-.editormd--tabs {
-    display: flex;
-    gap: 1.5rem;
-    list-style: none;
-    margin: 0 0 1rem;
-    padding: 0;
-    border-bottom: 1px solid var(--editormd-border);
-}
-
-.editormd--tabs li {
-    margin-bottom: -1px;
-    padding: .5rem 0;
-    color: var(--editormd-text);
-    font-weight: 600;
-    border-bottom: 3px solid transparent;
-    cursor: pointer;
-}
-
-.editormd--tabs li:hover,
-.editormd--tabs li.active {
-    color: var(--editormd-primary);
-}
-
-.editormd--tabs li.active {
-    border-bottom-color: var(--editormd-primary);
-}
-
-.editormd--pane {
-    display: none;
-}
-
-.editormd--pane.active {
-    display: block;
-}
-
-/* ---- Editor: barra y texto en una misma caja ---- */
-.editormd [data-md-pane="editor"].active {
     background: var(--editormd-background);
     border: 1px solid var(--editormd-border);
     border-radius: 8px;
 }
 
-.editormd [data-md-pane="editor"]:focus-within {
+.editormd:focus-within {
     border-color: var(--editormd-primary);
 }
 
+/* ---- Barra de herramientas ---- */
 .editormd--toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -86,13 +48,39 @@
     background: var(--editormd-border);
 }
 
-.editormd .editormd--pane textarea {
-    display: block;
+/* ---- Cambio entre editor y previsualización ---- */
+.editormd--mode {
+    margin-left: auto;
+}
+
+.editormd--mode a {
+    gap: 6px;
+    width: auto;
+    padding: 0 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.editormd [data-md-mode="editor"],
+.editormd--previewing [data-md-mode="preview"],
+.editormd--previewing .editormd--toolbar > li:not(.editormd--mode),
+.editormd--previewing textarea {
+    display: none;
+}
+
+.editormd--previewing [data-md-mode="editor"] {
+    display: flex;
+}
+
+/* ---- Texto ---- */
+/* Con .editormd--toolbar gana a los estilos de formulario del admin. */
+.editormd .editormd--toolbar ~ textarea {
     box-sizing: border-box;
     width: 100%;
     min-height: 400px;
     margin: 0;
     padding: 1rem;
+    vertical-align: top;
     resize: vertical;
     background: white;
     color: var(--editormd-text);
@@ -106,16 +94,22 @@
 
 /* ---- Previsualización ---- */
 .editormd--preview {
+    display: none;
     min-height: 400px;
     padding: 1rem;
+    background: white;
     color: var(--editormd-text);
     font-size: 16px;
     line-height: 1.8;
     text-align: justify;
     hyphens: auto;
-    border: 1px solid var(--editormd-border);
-    border-radius: 8px;
+    border-radius: 0 0 7px 7px;
 }
+
+.editormd--previewing .editormd--preview {
+    display: block;
+}
+
 
 .editormd--preview h1,
 .editormd--preview h2,
