@@ -1,71 +1,45 @@
-<div class="panel">
-	<ul class="nav-tabs">
-		<li class="active" data-id="editor">Editor</li>
-		<li data-id="preview-editor">Previsualización</li>
-	</ul>
-
-	<div class="panel--body">
-		<div class="tab-pane active" id="editor">
-			<div class="editormd">
-				<div class="editormd--header">
-					<ul>
-						<li><a href="#" id="md-h"><i class="fa-solid fa-heading"></i></a></li>
-						<li><a href="#" id="md-bold"><i class="fa-solid fa-bold"></i></a></li>
-						<li><a href="#" id="md-italic"><i class="fa-solid fa-italic"></i></a></li>
-						<li class="sep"></li>
-						<li><a href="#" id="md-quote"><i class="fa-solid fa-block-quote"></i></a></li>
-						<li><a href="#" id="md-code"><i class="fa-solid fa-code"></i></a></li>
-						<li class="sep"></li>
-						<li><a href="#" id="md-li"><i class="fa-solid fa-list"></i></a></li>
-						<li><a href="#" id="md-ol"><i class="fa-sharp fa-solid fa-list-ol"></i></a></li>
-						<li><a href="#" id="md-list-check"><i class="fa-sharp fa-solid fa-list-check"></i></a></li>
-						<li class="sep"></li>
-						<li class="hl-color">
-							<a href="#" id="md-color-text">
-								<i class="fa-duotone fa-light fa-paintbrush"></i>
-								<span class="color-bar"></span>
-							</a>
-
-							<div class="color-picker-dropdown">
-								<p class="color-picker-label">Color de texto</p>
-								<div class="color-picker-grid"></div>
-								<button class="color-picker-remove">
-									<i class="fa-solid fa-xmark"></i>
-									Sin color
-								</button>
-							</div>
-						</li>
-						<li class="hl-color">
-							<a href="#" id="md-color-highlight">
-								<i class="fa-duotone fa-solid fa-highlighter"></i>
-								<span class="color-bar"></span>
-							</a>
-
-							<div class="color-picker-dropdown">
-								<p class="color-picker-label">Color de resaltado</p>
-								<div class="color-picker-grid"></div>
-								<button class="color-picker-remove">
-									<i class="fa-solid fa-xmark"></i>
-									Sin color
-								</button>
-							</div>
-						</li>
-						<li class="sep"></li>
-					</ul>
-				</div>
-				<div class="editormd--content">
-					<label for="md-editor"></label>
-					<div class="md-editor-wrap">
-						<div class="md-backdrop" id="md-backdrop" aria-hidden="true"></div>
-						<textarea name="{{ widget.name }}" id="md-editor">{% if widget.value != None %}{{ widget.value }}{% endif %}</textarea>
-					</div>
-				</div>
-				<div class="editormd--footer"></div>
+{% load i18n %}
+<div class="editormd">
+	<ul class="editormd--toolbar">
+		<li><a href="#" title="{% translate "Heading" %}" data-md-line="# "><i class="fa-solid fa-heading"></i></a></li>
+		<li><a href="#" title="{% translate "Bold" %}" data-md-before="**"><i class="fa-solid fa-bold"></i></a></li>
+		<li><a href="#" title="{% translate "Italic" %}" data-md-before="_"><i class="fa-solid fa-italic"></i></a></li>
+		<li class="editormd--separator"></li>
+		<li><a href="#" title="{% translate "Quote" %}" data-md-line="> "><i class="fa-solid fa-quote-left"></i></a></li>
+		<li><a href="#" title="{% translate "Code" %}" data-md-before="```"><i class="fa-solid fa-code"></i></a></li>
+		<li class="editormd--separator"></li>
+		<li><a href="#" title="{% translate "List" %}" data-md-line="- "><i class="fa-solid fa-list"></i></a></li>
+		<li><a href="#" title="{% translate "Numbered list" %}" data-md-line="1. "><i class="fa-solid fa-list-ol"></i></a></li>
+		<li><a href="#" title="{% translate "Task list" %}" data-md-line="- [ ] "><i class="fa-solid fa-list-check"></i></a></li>
+		<li class="editormd--separator"></li>
+		<li class="editormd--color">
+			<a href="#" title="{% translate "Text color" %}" data-md-color="color">
+				<i class="fa-solid fa-paintbrush"></i>
+				<span class="editormd--color-bar"></span>
+			</a>
+			<div class="editormd--color-dropdown">
+				<p class="editormd--color-label">{% translate "Text color" %}</p>
+				<div class="editormd--color-grid"></div>
+				<button type="button" class="editormd--color-remove"><i class="fa-solid fa-xmark"></i> {% translate "No color" %}</button>
 			</div>
-		</div>
-		<div class="tab-pane" id="preview-editor">
-			<div class="editormd--preview text-justify" id="md-preview"></div>
-		</div>
-	</div>
+		</li>
+		<li class="editormd--color">
+			<a href="#" title="{% translate "Highlight color" %}" data-md-color="background-color">
+				<i class="fa-solid fa-highlighter"></i>
+				<span class="editormd--color-bar"></span>
+			</a>
+			<div class="editormd--color-dropdown">
+				<p class="editormd--color-label">{% translate "Highlight color" %}</p>
+				<div class="editormd--color-grid"></div>
+				<button type="button" class="editormd--color-remove"><i class="fa-solid fa-xmark"></i> {% translate "No color" %}</button>
+			</div>
+		</li>
+		<li class="editormd--mode">
+			<a href="#" data-md-mode="preview"><i class="fa-solid fa-eye"></i> {% translate "Preview" %}</a>
+			<a href="#" data-md-mode="editor"><i class="fa-solid fa-pen"></i> {% translate "Editor" %}</a>
+		</li>
+	</ul>
+	<textarea name="{{ widget.name }}"{% include "django/forms/widgets/attrs.html" %}>
+{% if widget.value != None %}{{ widget.value }}{% endif %}</textarea>
+	<div class="editormd--preview"></div>
 </div>
-
