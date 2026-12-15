@@ -165,9 +165,13 @@
     }
 
     function prefix_lines(textarea, prefix) {
-        textarea.selectionStart = textarea.value.lastIndexOf('\n', textarea.selectionStart - 1) + 1
-        const lines = textarea.value.substring(textarea.selectionStart, textarea.selectionEnd)
-        const text = lines.split('\n').map((line) => prefix + line).join('\n')
+        const value = textarea.value
+        const start = value.lastIndexOf('\n', textarea.selectionStart - 1) + 1
+        let end = textarea.selectionEnd
+        if (end > start && value[end - 1] === '\n') end--
+
+        const text = value.substring(start, end).split('\n').map((line) => prefix + line).join('\n')
+        textarea.setSelectionRange(start, end)
         replace_selection(textarea, text, text.length, text.length)
     }
 
