@@ -21,6 +21,8 @@ O el widget en un formulario: `forms.CharField(widget=MDWidget())`.
 El widget carga `editormd/css/editormd.css` y `editormd/js/editormd.js` con su `Media`: en el admin no hay que hacer
 nada; en tus plantillas, pinta `{{ form.media }}`. Puede haber varios editores en la misma página.
 
+En el texto, Tab mete cuatro espacios. Para salir del editor con el teclado, pulsa Esc y luego Tab.
+
 Los iconos de la barra son de [Font Awesome](https://fontawesome.com/) 6 o superior, que debe cargar tu proyecto; basta
 con la versión gratuita.
 

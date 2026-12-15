@@ -246,10 +246,16 @@
             })
         })
 
+        let tab_leaves = false
+        textarea.addEventListener('blur', () => tab_leaves = false)
         textarea.addEventListener('keydown', (event) => {
-            if (event.key === 'Tab') {
+            if (event.key === 'Escape') {
+                tab_leaves = true
+            } else if (event.key === 'Tab' && !event.shiftKey && !tab_leaves) {
                 event.preventDefault()
                 replace_selection(textarea, '    ', 4, 4)
+            } else {
+                tab_leaves = false
             }
         })
 
