@@ -1,0 +1,223 @@
+.editormd {
+    --editormd-primary: var(--principal-color, #59C2B5);
+    --editormd-text: var(--secondary-color, #1A2D3C);
+    --editormd-border: var(--border, #CCCCCC);
+    --editormd-background: var(--background-input, #F4F4F4);
+
+    background: var(--editormd-background);
+    border: 1px solid var(--editormd-border);
+    border-radius: 8px;
+}
+
+.editormd:focus-within {
+    border-color: var(--editormd-primary);
+}
+
+/* ---- Barra de herramientas ---- */
+.editormd--toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    margin: 0;
+    padding: 6px 8px;
+    list-style: none;
+    border-bottom: 1px solid var(--editormd-border);
+}
+
+.editormd--toolbar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    color: var(--editormd-text);
+    text-decoration: none;
+}
+
+.editormd--toolbar a:hover {
+    background: white;
+    color: var(--editormd-primary);
+}
+
+.editormd--separator {
+    width: 1px;
+    height: 20px;
+    margin: 0 6px;
+    background: var(--editormd-border);
+}
+
+/* ---- Cambio entre editor y previsualización ---- */
+.editormd--mode {
+    margin-left: auto;
+}
+
+.editormd--mode a {
+    gap: 6px;
+    width: auto;
+    padding: 0 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.editormd [data-md-mode="editor"],
+.editormd--previewing [data-md-mode="preview"],
+.editormd--previewing .editormd--toolbar > li:not(.editormd--mode),
+.editormd--previewing textarea {
+    display: none;
+}
+
+.editormd--previewing [data-md-mode="editor"] {
+    display: flex;
+}
+
+/* ---- Texto ---- */
+/* Con .editormd--toolbar gana a los estilos de formulario del admin. */
+.editormd .editormd--toolbar ~ textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 400px;
+    margin: 0;
+    padding: 1rem;
+    vertical-align: top;
+    resize: vertical;
+    background: white;
+    color: var(--editormd-text);
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.8;
+    border: none !important;
+    border-radius: 0 0 7px 7px;
+    outline: none;
+}
+
+/* ---- Previsualización ---- */
+.editormd--preview {
+    display: none;
+    min-height: 400px;
+    padding: 1rem;
+    background: white;
+    color: var(--editormd-text);
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: justify;
+    hyphens: auto;
+    border-radius: 0 0 7px 7px;
+}
+
+.editormd--previewing .editormd--preview {
+    display: block;
+}
+
+
+.editormd--preview h1,
+.editormd--preview h2,
+.editormd--preview h3,
+.editormd--preview h4,
+.editormd--preview h5,
+.editormd--preview h6 {
+    color: var(--editormd-text);
+    font-family: var(--bold-font, inherit), sans-serif;
+}
+
+.editormd--preview blockquote {
+    margin: 1rem 0;
+    padding-left: 1rem;
+    border-left: 3px solid var(--editormd-primary);
+}
+
+/* ---- Colores ---- */
+.editormd--color {
+    position: relative;
+}
+
+.editormd--color-bar {
+    position: absolute;
+    bottom: 3px;
+    left: 8px;
+    right: 8px;
+    height: 3px;
+    border-radius: 2px;
+    background: transparent;
+}
+
+.editormd--color-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    min-width: 180px;
+    padding: 10px;
+    background: white;
+    border: 1px solid var(--editormd-border);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
+}
+
+.editormd--color-dropdown.open {
+    display: block;
+}
+
+.editormd--color-dropdown::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    background: white;
+    border-left: 1px solid var(--editormd-border);
+    border-top: 1px solid var(--editormd-border);
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.editormd--color-label {
+    margin: 0 0 6px;
+    padding: 0 2px;
+    font-size: 11px;
+    color: #888888;
+}
+
+.editormd--color-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.editormd--color-swatch {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 1.5px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform .1s, border-color .1s;
+}
+
+.editormd--color-swatch:hover {
+    transform: scale(1.12);
+    border-color: rgba(0, 0, 0, .18);
+}
+
+.editormd--color-remove {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 6px 8px;
+    background: transparent;
+    border: 1px solid var(--editormd-border);
+    border-radius: 6px;
+    font-size: 13px;
+    color: #666666;
+    cursor: pointer;
+    transition: background .12s;
+}
+
+.editormd--color-remove:hover {
+    background: var(--editormd-background);
+}

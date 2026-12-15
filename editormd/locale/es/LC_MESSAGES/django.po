@@ -1,0 +1,70 @@
+# Traducción al castellano de editormd.
+# Copyright (C) 2023-2026 DumaSoft
+# This file is distributed under the same license as the editormd package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: editormd\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 00:31+0100\n"
+"PO-Revision-Date: 2026-12-16 00:25+0100\n"
+"Last-Translator: DumaSoft\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? "
+"1 : 2;\n"
+
+#: templates/editormd.html:4
+msgid "Heading"
+msgstr "Título"
+
+#: templates/editormd.html:5
+msgid "Bold"
+msgstr "Negrita"
+
+#: templates/editormd.html:6
+msgid "Italic"
+msgstr "Cursiva"
+
+#: templates/editormd.html:8
+msgid "Quote"
+msgstr "Cita"
+
+#: templates/editormd.html:9
+msgid "Code"
+msgstr "Código"
+
+#: templates/editormd.html:11
+msgid "List"
+msgstr "Lista"
+
+#: templates/editormd.html:12
+msgid "Numbered list"
+msgstr "Lista numerada"
+
+#: templates/editormd.html:13
+msgid "Task list"
+msgstr "Lista de tareas"
+
+#: templates/editormd.html:16 templates/editormd.html:21
+msgid "Text color"
+msgstr "Color de texto"
+
+#: templates/editormd.html:23 templates/editormd.html:34
+msgid "No color"
+msgstr "Sin color"
+
+#: templates/editormd.html:27 templates/editormd.html:32
+msgid "Highlight color"
+msgstr "Color de resaltado"
+
+#: templates/editormd.html:38
+msgid "Preview"
+msgstr "Previsualización"
+
+#: templates/editormd.html:39
+msgid "Editor"
+msgstr "Editor"

@@ -3,11 +3,10 @@ import sys
 
 from setuptools import find_packages, setup
 
-__version__ = '1.1.0'
+__version__ = '2.0.0'
 
-f = open("README.md")
-readme = f.read()
-f.close()
+with open("README.md", encoding="utf-8") as f:
+    readme = f.read()
 
 if sys.argv[-1] == "publish":
     if os.system("pip freeze | grep wheel"):
@@ -33,9 +32,9 @@ setup(
     url='https://dumasoft.io',
     packages=find_packages(exclude=["tests*"]),
     include_package_data=True,
-    license="BSD",
+    license="BSD-2-Clause",
     zip_safe=False,
     install_requires=[
-        'djangorestframework'
+        'Django'
     ],
 )
