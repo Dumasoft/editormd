@@ -1,15 +1,19 @@
-from django.forms import Textarea
+from django.forms import Media, Textarea
+from django.templatetags.static import static
+
+from editormd import __version__
+
+
+def versioned_static(path):
+    return f'{static(path)}?v={__version__}'
 
 
 class MDWidget(Textarea):
     template_name = 'editormd.html'
 
-    class Media:
-        css = {
-            'all': [
-                'editormd/css/editormd.css',
-            ]
-        }
-        js = [
-            'editormd/js/editormd.js',
-        ]
+    @property
+    def media(self):
+        return Media(
+            css={'all': [versioned_static('editormd/css/editormd.css')]},
+            js=[versioned_static('editormd/js/editormd.js')],
+        )
