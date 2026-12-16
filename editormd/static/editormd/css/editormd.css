@@ -25,6 +25,11 @@
     border-bottom: 1px solid var(--editormd-border);
 }
 
+.editormd--toolbar > li {
+    list-style: none;
+    padding: 0;
+}
+
 .editormd--toolbar a {
     display: flex;
     align-items: center;
