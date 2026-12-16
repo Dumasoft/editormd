@@ -19,7 +19,9 @@ class Article(models.Model):
 O el widget en un formulario: `forms.CharField(widget=MDWidget())`.
 
 El widget carga `editormd/css/editormd.css` y `editormd/js/editormd.js` con su `Media`: en el admin no hay que hacer
-nada; en tus plantillas, pinta `{{ form.media }}`. Puede haber varios editores en la misma página.
+nada; en tus plantillas, pinta `{{ form.media }}`. Puede haber varios editores en la misma página. Las URLs llevan la
+versión de la librería (`?v=2.0.0`), así que al actualizarla los navegadores no usan una copia vieja de la caché: la
+versión se cambia solo en `editormd/__init__.py`.
 
 En el texto, Tab mete cuatro espacios. Para salir del editor con el teclado, pulsa Esc y luego Tab.
 

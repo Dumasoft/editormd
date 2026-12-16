@@ -2,6 +2,7 @@ from django import forms
 from django.test import SimpleTestCase
 from django.utils import translation
 
+from editormd import __version__
 from editormd.fields import MDField, MDFormField
 from editormd.widgets import MDWidget
 
@@ -23,10 +24,10 @@ class MDWidgetTests(SimpleTestCase):
         with translation.override('es'):
             self.assertIn('Previsualización', self.render())
 
-    def test_media_loads_css_and_js(self):
+    def test_media_loads_css_and_js_with_version(self):
         media = str(MDWidget().media)
-        self.assertIn('/static/editormd/css/editormd.css', media)
-        self.assertIn('/static/editormd/js/editormd.js', media)
+        self.assertIn(f'/static/editormd/css/editormd.css?v={__version__}', media)
+        self.assertIn(f'/static/editormd/js/editormd.js?v={__version__}', media)
 
 
 class MDFieldTests(SimpleTestCase):
