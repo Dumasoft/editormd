@@ -24,6 +24,16 @@ class MDWidgetTests(SimpleTestCase):
         with translation.override('es'):
             self.assertIn('Previsualización', self.render())
 
+    def test_icons_are_inline_svg(self):
+        html = self.render()
+        self.assertIn('<svg class="editormd--icon"', html)
+        self.assertNotIn('fa-', html)
+
+    def test_toolbar_buttons_have_accessible_names(self):
+        self.assertIn('aria-label="Bold"', self.render())
+        with translation.override('es'):
+            self.assertIn('aria-label="Negrita"', self.render())
+
     def test_media_loads_css_and_js_with_version(self):
         media = str(MDWidget().media)
         self.assertIn(f'/static/editormd/css/editormd.css?v={__version__}', media)
