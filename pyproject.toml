@@ -1,3 +1,46 @@
 [build-system]
-requires = ["setuptools", "wheel"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "editormd"
+dynamic = ["version"]
+description = "Safe, dependency-free Markdown editor for Django forms and the admin"
+readme = "README.md"
+license = "BSD-2-Clause"
+license-files = ["LICENSE"]
+authors = [{ name = "Bruno Gómez García", email = "contacto@dumasoft.io" }]
+requires-python = ">=3.9"
+dependencies = ["Django>=4.2"]
+keywords = ["django", "markdown", "editor", "widget", "admin"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Framework :: Django",
+    "Framework :: Django :: 4.2",
+    "Framework :: Django :: 5.0",
+    "Framework :: Django :: 5.1",
+    "Framework :: Django :: 5.2",
+    "Framework :: Django :: 6.0",
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Natural Language :: Spanish",
+    "Operating System :: OS Independent",
+    "Programming Language :: JavaScript",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Text Editors",
+    "Topic :: Text Processing :: Markup :: Markdown",
+]
+
+[project.urls]
+Homepage = "https://github.com/Dumasoft/editormd"
+Source = "https://github.com/Dumasoft/editormd"
+Issues = "https://github.com/Dumasoft/editormd/issues"
+Dumasoft = "https://dumasoft.io"
+
+[tool.setuptools.dynamic]
+version = { attr = "editormd.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["editormd*"]

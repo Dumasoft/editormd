@@ -1,0 +1,86 @@
+[
+    {
+        "markdown": "# Título",
+        "html": "<h1>Título</h1>"
+    },
+    {
+        "markdown": "Título\n===",
+        "html": "<h1>Título</h1>"
+    },
+    {
+        "markdown": "Subtítulo\n---",
+        "html": "<h2>Subtítulo</h2>"
+    },
+    {
+        "markdown": "Era **una vez** un _cuento_ y *otro*",
+        "html": "<p>Era <strong>una vez</strong> un <em>cuento</em> y <em>otro</em></p>"
+    },
+    {
+        "markdown": "un nombre_con_guiones_bajos",
+        "html": "<p>un nombre_con_guiones_bajos</p>"
+    },
+    {
+        "markdown": "- uno\n- dos",
+        "html": "<ul>\n<li>uno</li>\n<li>dos</li>\n</ul>"
+    },
+    {
+        "markdown": "1. uno\n2. dos",
+        "html": "<ol>\n<li>uno</li>\n<li>dos</li>\n</ol>"
+    },
+    {
+        "markdown": "- uno\n    - dentro",
+        "html": "<ul>\n<li>uno\n<ul>\n<li>dentro</li>\n</ul>\n</li>\n</ul>"
+    },
+    {
+        "markdown": "> cita",
+        "html": "<blockquote>\n<p>cita</p>\n</blockquote>"
+    },
+    {
+        "markdown": "a\n\n---\n\nb",
+        "html": "<p>a</p>\n<hr />\n<p>b</p>"
+    },
+    {
+        "markdown": "a  \nb",
+        "html": "<p>a<br />\nb</p>"
+    },
+    {
+        "markdown": "    código <b>",
+        "html": "<pre><code>código &lt;b&gt;\n</code></pre>"
+    },
+    {
+        "markdown": "`<b>`",
+        "html": "<p><code>&lt;b&gt;</code></p>"
+    },
+    {
+        "markdown": "| a | b |\n|:--|--:|\n| 1 | 2 |",
+        "html": "<table>\n<thead>\n<tr>\n<th style=\"text-align:left\">a</th>\n<th style=\"text-align:right\">b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align:left\">1</td>\n<td style=\"text-align:right\">2</td>\n</tr>\n</tbody>\n</table>"
+    },
+    {
+        "markdown": "[web](https://example.com)",
+        "html": "<p><a href=\"https://example.com\" rel=\"noopener noreferrer\">web</a></p>"
+    },
+    {
+        "markdown": "<https://example.com>",
+        "html": "<p><a href=\"https://example.com\" rel=\"noopener noreferrer\">https://example.com</a></p>"
+    },
+    {
+        "markdown": "![foto](/media/a.png)",
+        "html": "<p><img alt=\"foto\" src=\"/media/a.png\" /></p>"
+    },
+    {
+        "markdown": "<span style=\"color:#378ADD\">azul</span>",
+        "html": "<p><span style=\"color:#378ADD\">azul</span></p>"
+    },
+    {
+        "markdown": "<span style=\"background-color: #EF9F27\">ámbar</span>",
+        "html": "<p><span style=\"background-color:#EF9F27\">ámbar</span></p>"
+    },
+    {
+        "markdown": "línea\r\notra",
+        "html": "<p>línea\notra</p>"
+    },
+    {
+        "markdown": "# a b #",
+        "html": "<h1>a b</h1>"
+    }
+]

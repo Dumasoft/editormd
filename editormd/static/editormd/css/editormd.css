@@ -1,9 +1,24 @@
-.editormd {
+:where(.editormd) {
     --editormd-primary: var(--principal-color, #59C2B5);
     --editormd-text: var(--secondary-color, #1A2D3C);
     --editormd-border: var(--border, #CCCCCC);
     --editormd-background: var(--background-input, #F4F4F4);
+    --editormd-surface: white;
+    --editormd-quiet: #888888;
+}
 
+:where([data-admin-utc-offset] .editormd) {
+    --editormd-primary: var(--principal-color, var(--link-fg, #59C2B5));
+    --editormd-text: var(--secondary-color, var(--body-fg, #1A2D3C));
+    --editormd-border: var(--border, var(--border-color, #CCCCCC));
+    --editormd-background: var(--background-input, var(--darkened-bg, #F4F4F4));
+    --editormd-surface: var(--body-bg, white);
+    --editormd-quiet: var(--body-quiet-color, #888888);
+}
+
+.editormd {
+    flex: 1 1 auto;
+    min-width: 0;
     background: var(--editormd-background);
     border: 1px solid var(--editormd-border);
     border-radius: 8px;
@@ -14,7 +29,7 @@
 }
 
 /* ---- Barra de herramientas ---- */
-.editormd--toolbar {
+.editormd .editormd--toolbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -25,12 +40,12 @@
     border-bottom: 1px solid var(--editormd-border);
 }
 
-.editormd--toolbar > li {
+.editormd .editormd--toolbar > li {
     list-style: none;
     padding: 0;
 }
 
-.editormd--toolbar a {
+.editormd .editormd--toolbar a {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -38,12 +53,23 @@
     height: 32px;
     border-radius: 6px;
     color: var(--editormd-text);
-    text-decoration: none;
+    text-decoration: none !important;
 }
 
-.editormd--toolbar a:hover {
-    background: white;
+.editormd .editormd--toolbar a:hover {
+    background: var(--editormd-surface);
     color: var(--editormd-primary);
+}
+
+.editormd--icon {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .editormd--separator {
@@ -58,7 +84,7 @@
     margin-left: auto;
 }
 
-.editormd--mode a {
+.editormd .editormd--mode a {
     gap: 6px;
     width: auto;
     padding: 0 10px;
@@ -66,14 +92,14 @@
     font-weight: 600;
 }
 
-.editormd [data-md-mode="editor"],
-.editormd--previewing [data-md-mode="preview"],
+.editormd .editormd--toolbar [data-md-mode="editor"],
+.editormd--previewing .editormd--toolbar [data-md-mode="preview"],
 .editormd--previewing .editormd--toolbar > li:not(.editormd--mode),
 .editormd--previewing textarea {
     display: none;
 }
 
-.editormd--previewing [data-md-mode="editor"] {
+.editormd--previewing .editormd--toolbar [data-md-mode="editor"] {
     display: flex;
 }
 
@@ -87,7 +113,7 @@
     padding: 1rem;
     vertical-align: top;
     resize: vertical;
-    background: white;
+    background: var(--editormd-surface);
     color: var(--editormd-text);
     font: inherit;
     font-size: 16px;
@@ -102,7 +128,7 @@
     display: none;
     min-height: 400px;
     padding: 1rem;
-    background: white;
+    background: var(--editormd-surface);
     color: var(--editormd-text);
     font-size: 16px;
     line-height: 1.8;
@@ -114,22 +140,89 @@
 .editormd--previewing .editormd--preview {
     display: block;
 }
-
-
-.editormd--preview h1,
-.editormd--preview h2,
-.editormd--preview h3,
-.editormd--preview h4,
-.editormd--preview h5,
-.editormd--preview h6 {
-    color: var(--editormd-text);
-    font-family: var(--bold-font, inherit), sans-serif;
+.editormd .editormd--preview :is(h1, h2, h3, h4, h5, h6, p, ul, ol, li, blockquote, pre, code, table, th, td) {
+    margin: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    letter-spacing: normal;
+    text-transform: none;
 }
 
-.editormd--preview blockquote {
-    margin: 1rem 0;
+.editormd .editormd--preview :is(p, ul, ol, blockquote, pre, table) {
+    margin-bottom: 1em;
+}
+
+.editormd .editormd--preview :is(h1, h2, h3, h4, h5, h6) {
+    margin: 1.2em 0 .5em;
+    font-family: var(--bold-font, inherit), sans-serif;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.editormd .editormd--preview h1 {
+    font-size: 1.75em;
+}
+
+.editormd .editormd--preview h2 {
+    font-size: 1.5em;
+}
+
+.editormd .editormd--preview h3 {
+    font-size: 1.25em;
+}
+
+.editormd .editormd--preview h4 {
+    font-size: 1.1em;
+}
+
+.editormd .editormd--preview > :first-child {
+    margin-top: 0;
+}
+
+.editormd .editormd--preview :is(ul, ol) {
+    padding-left: 1.5em;
+}
+
+.editormd .editormd--preview ul > li {
+    list-style: disc;
+}
+
+.editormd .editormd--preview ol > li {
+    list-style: decimal;
+}
+
+.editormd .editormd--preview li > :is(ul, ol) {
+    margin-bottom: 0;
+}
+
+.editormd .editormd--preview blockquote {
     padding-left: 1rem;
     border-left: 3px solid var(--editormd-primary);
+}
+
+.editormd .editormd--preview code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .875em;
+}
+
+.editormd .editormd--preview pre {
+    overflow-x: auto;
+}
+
+.editormd .editormd--preview table {
+    border-collapse: collapse;
+}
+
+.editormd .editormd--preview :is(th, td) {
+    padding: .25em .75em;
+    border: 1px solid var(--editormd-border);
+}
+
+.editormd .editormd--preview img {
+    max-width: 100%;
 }
 
 /* ---- Colores ---- */
@@ -156,7 +249,7 @@
     z-index: 1000;
     min-width: 180px;
     padding: 10px;
-    background: white;
+    background: var(--editormd-surface);
     border: 1px solid var(--editormd-border);
     border-radius: 8px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
@@ -173,7 +266,7 @@
     left: 50%;
     width: 9px;
     height: 9px;
-    background: white;
+    background: var(--editormd-surface);
     border-left: 1px solid var(--editormd-border);
     border-top: 1px solid var(--editormd-border);
     transform: translateX(-50%) rotate(45deg);
@@ -183,7 +276,7 @@
     margin: 0 0 6px;
     padding: 0 2px;
     font-size: 11px;
-    color: #888888;
+    color: var(--editormd-quiet);
 }
 
 .editormd--color-grid {
@@ -218,11 +311,16 @@
     border: 1px solid var(--editormd-border);
     border-radius: 6px;
     font-size: 13px;
-    color: #666666;
+    color: var(--editormd-quiet);
     cursor: pointer;
     transition: background .12s;
 }
 
 .editormd--color-remove:hover {
     background: var(--editormd-background);
+}
+
+.editormd--color-remove .editormd--icon {
+    width: 14px;
+    height: 14px;
 }
