@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "editormd"
 dynamic = ["version"]
-description = "Markdown editor for Django forms and the admin"
+description = "Safe, dependency-free Markdown editor for Django forms and the admin"
 readme = "README.md"
 license = "BSD-2-Clause"
 license-files = ["LICENSE"]

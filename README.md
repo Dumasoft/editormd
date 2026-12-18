@@ -2,19 +2,32 @@
 
 **English** · [Español](https://github.com/Dumasoft/editormd/blob/main/README.es.md)
 
-A Markdown editor for Django forms and the admin. It replaces a text field's `textarea` with an editor that has a
-toolbar, text and highlight colors, and an in-browser preview. No JavaScript dependencies, no build step.
+A Markdown editor for Django that is safe by default, has no dependencies, and looks like part of the admin. It
+replaces a text field's `textarea` with an editor that has a toolbar, text and highlight colors, and an in-browser
+preview. The same converter renders the content on your pages, so what you see in the preview is what gets published.
 
 ![The editor with the color palette open](https://raw.githubusercontent.com/Dumasoft/editormd/main/docs/images/editormd.png)
 
 ![The preview of the same text](https://raw.githubusercontent.com/Dumasoft/editormd/main/docs/images/editormd-preview.png)
+
+## Why Editormd
+
+- **No dependencies.** No jQuery, no third-party editor, no icon font and no build step: about 300 lines of
+  JavaScript and inline SVG icons. `pip install` and it works.
+- **Native in the admin.** It takes its colors from the Django admin, dark mode included, and works in inlines added to
+  the page later.
+- **Safe by default.** The converter only accepts Markdown and the editor's color tags. Any other HTML is shown as text
+  and links with dangerous URLs are dropped, so you can render user content without extra sanitizing.
+- **What you see is what gets published.** The `markdown` template filter produces exactly the same HTML as the
+  preview. The tests check it against the JavaScript converter on thousands of inputs.
+
+![The editor in the Django admin, in dark mode](https://raw.githubusercontent.com/Dumasoft/editormd/main/docs/images/editormd-admin.png)
 
 ## Features
 
 - Buttons for headings, bold, italic, quotes, code and lists (bulleted, numbered and task lists).
 - Text and highlight colors, with a palette you can change.
 - One-click preview, with no request to the server.
-- Works in the admin, in your own forms, and in inlines and formsets added to the page later.
 - English and Spanish interface, following Django's active language.
 - Colors that adapt to your project through CSS variables.
 
@@ -22,8 +35,6 @@ toolbar, text and highlight colors, and an in-browser preview. No JavaScript dep
 
 - Python 3.9 or later.
 - Django 4.2 or later.
-- [Font Awesome](https://fontawesome.com/) 6 or later for the toolbar icons. The free version is enough; your project
-  has to load it.
 
 ## Installation
 
@@ -97,11 +108,10 @@ class ContactForm(forms.Form):
 ### In your templates
 
 The widget declares its CSS and JavaScript in `Media`. The admin loads them for you; in your own templates, render
-`{{ form.media }}` and load Font Awesome:
+`{{ form.media }}`:
 
 ```html
 <head>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     {{ form.media }}
 </head>
 <body>
@@ -120,24 +130,27 @@ use a stale cached copy.
 
 ### Displaying the content
 
-The field stores Markdown. To show it as HTML on your pages, use the same converter as the preview,
-`EditorMD.to_html`. It only accepts Markdown and the editor's color `<span>` tags; any other HTML is shown as text, so
-it's safe for user content.
+The field stores Markdown. To show it as HTML, use the `markdown` filter:
 
 ```html
-{% load static %}
-<script src="{% static 'editormd/js/editormd.js' %}"></script>
+{% load editormd %}
 
-<article id="article"></article>
-{{ article.text|json_script:"article-text" }}
-<script>
-    const text = JSON.parse(document.getElementById('article-text').textContent)
-    document.getElementById('article').innerHTML = EditorMD.to_html(text)
-</script>
+<article>{{ article.text|markdown }}</article>
 ```
 
-If you convert it on the server with another Markdown library, allow `<span style="color:…">` and
-`<span style="background-color:…">` so the colors show, and sanitize the resulting HTML.
+The filter returns the same HTML as the editor's preview and marks it as safe: it only accepts Markdown and the
+editor's color `<span>` tags, and any other HTML is shown as text. The converter is also available in Python and in
+JavaScript:
+
+```python
+from editormd.converter import to_html
+
+html = to_html(article.text)
+```
+
+```js
+const html = EditorMD.to_html(text)
+```
 
 ## Keyboard
 
@@ -148,7 +161,8 @@ If you convert it on the server with another Markdown library, allow `<span styl
 
 ### Editor colors
 
-The editor takes its colors from these CSS variables when your project defines them:
+In the Django admin, the editor uses the admin's colors and follows its light and dark themes. Elsewhere, it takes its
+colors from these CSS variables when your project defines them:
 
 | Variable             | Used for                                  | Default   |
 |----------------------|-------------------------------------------|-----------|
@@ -160,6 +174,16 @@ The editor takes its colors from these CSS variables when your project defines t
 ```css
 :root {
     --principal-color: #7F77DD;
+}
+```
+
+These variables also win inside the admin. For a dark theme outside the admin, set the editor's own variables too:
+
+```css
+.editormd {
+    --editormd-surface: #121212;
+    --editormd-text: #EEEEEE;
+    --editormd-quiet: #D0D0D0;
 }
 ```
 
@@ -221,6 +245,9 @@ JavaScript converter tests, with Node 20 or later:
 ```bash
 node --test
 ```
+
+Both converters share the examples in `tests/to_html_cases.json`. When Node is installed, the Python tests also
+compare both converters on 2,000 random inputs.
 
 ## License
 

@@ -60,7 +60,7 @@
                 html.push('<hr />')
                 i++
             } else if (/^#{1,6}/.test(line)) {
-                const [, hashes, text] = /^(#{1,6})(.*?)#*$/.exec(line.trimEnd())
+                const [, hashes, text] = /^(#{1,6})([\s\S]*?)#*$/.exec(line.trimEnd())
                 html.push(`<h${hashes.length}>${inline(text.trim())}</h${hashes.length}>`)
                 i++
             } else if (/^ {0,3}>/.test(line)) {
