@@ -2,30 +2,22 @@
 
 [English](https://github.com/Dumasoft/editormd/blob/main/README.md) · **Español**
 
-Editor de Markdown para Django seguro por defecto, sin dependencias y que parece parte del admin. Sustituye el
-`textarea` de un campo de texto por un editor con barra de herramientas, colores de texto y de resaltado, y
-previsualización en el navegador. El mismo conversor pinta el contenido en tus páginas, así que lo que ves en la
-previsualización es lo que se publica.
+Editor de Markdown para Django que destaca por su seguridad y que no tiene ninguna dependencia. Sustituye el `textarea` de un campo de texto por un editor con barra de herramientas, colores de texto y de resaltado, y previsualización en el navegador.
 
 ![Editor con la paleta de colores abierta](https://raw.githubusercontent.com/Dumasoft/editormd/main/docs/images/editormd.es.png)
 
 ![Previsualización del mismo texto](https://raw.githubusercontent.com/Dumasoft/editormd/main/docs/images/editormd-preview.es.png)
 
-## Por qué Editormd
+## ¿En qué destaca?
 
-- **Sin dependencias.** Ni jQuery, ni editores de terceros, ni fuentes de iconos, ni pasos de compilación: unas 300
-  líneas de JavaScript e iconos SVG en la propia plantilla. `pip install` y funciona.
-- **Nativo en el admin.** Toma los colores del admin de Django, también en modo oscuro, y funciona en los inlines que
-  se añaden en la página.
-- **Seguro por defecto.** El conversor solo admite Markdown y las etiquetas de color del editor. El resto de HTML se
-  muestra como texto y los enlaces con URL peligrosas se descartan, así que puedes mostrar contenido de los usuarios
-  sin limpiarlo aparte.
-- **Lo que ves es lo que se publica.** El filtro de plantilla `markdown` produce exactamente el mismo HTML que la
-  previsualización. Los tests lo comparan con el conversor de JavaScript en miles de textos.
+- **Sin dependencias.** No usa librerías como jQuery, ni tipografías externas.
+- **Nativo en el admin.** Toma los colores del admin de Django y permite modo oscuro.
+- **Seguro por defecto.** El conversor solo admite Markdown y un par de etiquetas para asignar color al texto o un resaltado. Para evitar problemas de seguridad no permite otras etiquetas como `<script>` y URLs que lleven a sitios maliciosos.
+- **Previsualización.** El editor permite previsualizar el contenido para que el usuario sepa como se va a ver.
 
 ![El editor en el admin de Django, en modo oscuro](https://raw.githubusercontent.com/Dumasoft/editormd/main/docs/images/editormd-admin.es.png)
 
-## Qué incluye
+## ¿Qué incluye?
 
 - Botones para títulos, negrita, cursiva, citas, código y listas (con viñetas, numeradas y de tareas).
 - Colores de texto y de resaltado, con una paleta que puedes cambiar.
@@ -57,8 +49,8 @@ INSTALLED_APPS = [
 
 ### En un modelo
 
-Cambia `models.TextField` por `MDField`. La columna de la base de datos es la misma: `makemigrations` crea una
-migración, pero no cambia los datos.
+Cambia `models.TextField` por `MDField`. La columna de la base de datos es la misma:
+`makemigrations` crea una migración, pero no cambia los datos.
 
 ```python
 from django.db import models
@@ -127,8 +119,7 @@ El widget declara su CSS y su JavaScript en `Media`. En el admin se cargan solos
 
 Puede haber varios editores en la misma página.
 
-Las URLs del CSS y del JavaScript llevan la versión de la librería (por ejemplo, `?v=2.0.2`), así que al actualizarla
-los navegadores no usan una copia vieja de la caché.
+Las URLs del CSS y del JavaScript llevan la versión de la librería (por ejemplo, `?v=2.1.0`), así que al actualizarla los navegadores no usan una copia vieja de la caché.
 
 ### Mostrar el contenido
 
@@ -140,9 +131,8 @@ El campo guarda Markdown. Para enseñarlo como HTML, usa el filtro `markdown`:
 <article>{{ article.text|markdown }}</article>
 ```
 
-El filtro devuelve el mismo HTML que la previsualización del editor y lo marca como seguro: solo admite Markdown y los
-`<span>` de color del editor, y el resto de HTML se muestra como texto. El conversor también está disponible en Python
-y en JavaScript:
+El filtro devuelve el mismo HTML que la previsualización del editor y lo marca como seguro:
+solo admite Markdown y los `<span>` de color del editor, y el resto de HTML se muestra como texto. El conversor también está disponible en Python y en JavaScript:
 
 ```python
 from editormd.converter import to_html

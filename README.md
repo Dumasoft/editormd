@@ -2,28 +2,22 @@
 
 **English** · [Español](https://github.com/Dumasoft/editormd/blob/main/README.es.md)
 
-A Markdown editor for Django that is safe by default, has no dependencies, and looks like part of the admin. It
-replaces a text field's `textarea` with an editor that has a toolbar, text and highlight colors, and an in-browser
-preview. The same converter renders the content on your pages, so what you see in the preview is what gets published.
+A Markdown editor for Django that stands out for its security and has no dependencies at all. It replaces a text field's `textarea` with an editor that has a toolbar, text and highlight colors, and an in-browser preview.
 
 ![The editor with the color palette open](https://raw.githubusercontent.com/Dumasoft/editormd/main/docs/images/editormd.png)
 
 ![The preview of the same text](https://raw.githubusercontent.com/Dumasoft/editormd/main/docs/images/editormd-preview.png)
 
-## Why Editormd
+## What sets it apart?
 
-- **No dependencies.** No jQuery, no third-party editor, no icon font and no build step: about 300 lines of
-  JavaScript and inline SVG icons. `pip install` and it works.
-- **Native in the admin.** It takes its colors from the Django admin, dark mode included, and works in inlines added to
-  the page later.
-- **Safe by default.** The converter only accepts Markdown and the editor's color tags. Any other HTML is shown as text
-  and links with dangerous URLs are dropped, so you can render user content without extra sanitizing.
-- **What you see is what gets published.** The `markdown` template filter produces exactly the same HTML as the
-  preview. The tests check it against the JavaScript converter on thousands of inputs.
+- **No dependencies.** It doesn't use libraries like jQuery, or external fonts.
+- **Native in the admin.** It takes its colors from the Django admin and supports dark mode.
+- **Safe by default.** The converter only accepts Markdown and a couple of tags to color or highlight text. To avoid security issues, it doesn't allow other tags such as `<script>`, or URLs that lead to malicious sites.
+- **Preview.** The editor lets users preview the content, so they know how it will look.
 
 ![The editor in the Django admin, in dark mode](https://raw.githubusercontent.com/Dumasoft/editormd/main/docs/images/editormd-admin.png)
 
-## Features
+## What's included?
 
 - Buttons for headings, bold, italic, quotes, code and lists (bulleted, numbered and task lists).
 - Text and highlight colors, with a palette you can change.
@@ -55,8 +49,8 @@ INSTALLED_APPS = [
 
 ### In a model
 
-Replace `models.TextField` with `MDField`. The database column stays the same: `makemigrations` creates a migration,
-but your data doesn't change.
+Replace `models.TextField` with `MDField`. The database column stays the same:
+`makemigrations` creates a migration, but your data doesn't change.
 
 ```python
 from django.db import models
@@ -125,8 +119,7 @@ The widget declares its CSS and JavaScript in `Media`. The admin loads them for 
 
 You can have several editors on the same page.
 
-The CSS and JavaScript URLs carry the library version (for example, `?v=2.0.2`), so after an upgrade browsers don't
-use a stale cached copy.
+The CSS and JavaScript URLs carry the library version (for example, `?v=2.1.0`), so after an upgrade browsers don't use a stale cached copy.
 
 ### Displaying the content
 
@@ -138,9 +131,8 @@ The field stores Markdown. To show it as HTML, use the `markdown` filter:
 <article>{{ article.text|markdown }}</article>
 ```
 
-The filter returns the same HTML as the editor's preview and marks it as safe: it only accepts Markdown and the
-editor's color `<span>` tags, and any other HTML is shown as text. The converter is also available in Python and in
-JavaScript:
+The filter returns the same HTML as the editor's preview and marks it as safe:
+it only accepts Markdown and the editor's color `<span>` tags, and any other HTML is shown as text. The converter is also available in Python and in JavaScript:
 
 ```python
 from editormd.converter import to_html
