@@ -166,7 +166,7 @@
 
     function prefix_lines(textarea, prefix) {
         const value = textarea.value
-        const start = value.lastIndexOf('\n', textarea.selectionStart - 1) + 1
+        const start = value.substring(0, textarea.selectionStart).lastIndexOf('\n') + 1
         let end = textarea.selectionEnd
         if (end > start && value[end - 1] === '\n') end--
 
